@@ -11,8 +11,8 @@
 #include <Windows.h>
 
 #define _SERVER_SERVICE_NAME            L"WinFailToHell"
-#define _SERVER_SERVICE_DISPLAY_NAME    L"WinFailToHell display name"
-#define _SERVER_SERVICE_DESCRIPTION     L"WinFailToHell description"
+#define _SERVER_SERVICE_DISPLAY_NAME    L"WinFailToHell"
+#define _SERVER_SERVICE_DESCRIPTION     L"Block repeated failed network logons using WFP."
 #define MSGBOXSLIENT                    0
 
 namespace WinFailToHell_ServiceTools {
@@ -24,6 +24,8 @@ BOOL ToolStartLocalServerService(HWND hWindow);
 BOOL ToolStopLocalServerService(HWND hWindow);
 BOOL ToolForkForElevat(LPCWSTR lpArgument);
 BOOL ToolNeedToElevat();
+BOOL CheckLocalServerRunningByServiceManager();
+BOOL CheckLocalServerServiceInstalled();
 
 }; // namespace WinFailToHell_ServiceTools
 

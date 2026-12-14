@@ -107,36 +107,52 @@ IDI_MAINFRAME           ICON                    "res\\MainFrame.ico"
 // Dialog
 //
 
-IDD_STARTUP DIALOGEX 0, 0, 180, 116
-STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "Dialog"
-FONT 8, "MS Shell Dlg", 400, 0, 0x1
+IDD_STARTUP DIALOGEX 0, 0, 366, 232
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX
+CAPTION "WinFailToHell  ·  网络登录防护"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x86
 BEGIN
-    PUSHBUTTON      "安装并启动服务(-&i)",IDC_INSTALL,7,7,166,14
-    PUSHBUTTON      "停止并卸载服务(-&u)",IDC_UNINSTALL,7,29,166,14
-    DEFPUSHBUTTON   "在用户态运行服务(-&t)",IDC_USERMODE,7,51,166,14
-    PUSHBUTTON      "在用户态后台运行服务(-&debug)",IDC_USERMODE_BACKGROUND,7,73,166,14
-    PUSHBUTTON      "用户定义功能",IDC_USER_DEFINED,7,95,166,14
+    LTEXT           "网络登录防护    /    运行概览",-1,12,14,200,12
+    DEFPUSHBUTTON   "防护规则(&R)...",IDC_SETTINGS,262,9,92,20
+    EDITTEXT        IDC_STATUS,12,36,342,108,ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    GROUPBOX        "Windows 服务",-1,12,151,342,44
+    PUSHBUTTON      "安装并启动",IDC_INSTALL,21,167,83,19
+    PUSHBUTTON      "启动",IDC_START,111,167,62,19
+    PUSHBUTTON      "停止",IDC_STOP,180,167,62,19
+    PUSHBUTTON      "停止并卸载",IDC_UNINSTALL,249,167,96,19
+    PUSHBUTTON      "临时运行(&T)",IDC_USERMODE,12,204,83,19
+    LTEXT           "临时模式在关闭窗口后停止。",-1,104,208,166,12
+    PUSHBUTTON      "关闭",IDCANCEL,292,204,62,19
 END
 
-
-/////////////////////////////////////////////////////////////////////////////
-//
-// DESIGNINFO
-//
-
-#ifdef APSTUDIO_INVOKED
-GUIDELINES DESIGNINFO 
+IDD_SETTINGS DIALOGEX 0, 0, 346, 312
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "WinFailToHell  ·  防护规则"
+FONT 9, "Microsoft YaHei UI", 400, 0, 0x86
 BEGIN
-    IDD_STARTUP, DIALOG
-    BEGIN
-        LEFTMARGIN, 7
-        RIGHTMARGIN, 173
-        TOPMARGIN, 7
-        BOTTOMMARGIN, 109
-    END
+    GROUPBOX        "监测与封禁",-1,10,7,326,66
+    LTEXT           "检查间隔（秒）",-1,20,26,87,12
+    EDITTEXT        IDC_INTERVAL,110,23,45,16,ES_NUMBER
+    LTEXT           "统计窗口（分钟）",-1,178,26,96,12
+    EDITTEXT        IDC_WINDOW,279,23,45,16,ES_NUMBER
+    LTEXT           "默认失败次数",-1,20,50,87,12
+    EDITTEXT        IDC_THRESHOLD,110,47,45,16,ES_NUMBER
+    LTEXT           "封禁时长（分钟）",-1,178,50,96,12
+    EDITTEXT        IDC_DURATION,279,47,45,16,ES_NUMBER
+    GROUPBOX        "账号例外",-1,10,80,326,98
+    LTEXT           "仅需填写特殊规则，每行一条，如 Administrator=1。可留空。",-1,20,95,306,12
+    EDITTEXT        IDC_ACCOUNTS,20,112,304,42,ES_MULTILINE | ES_WANTRETURN | ES_AUTOVSCROLL | WS_VSCROLL
+    LTEXT           "其余用户名按来源 IP 合并计数，换用户名或账号不存在也会累计。",-1,20,160,306,12
+    GROUPBOX        "来源地址",-1,10,185,326,70
+    LTEXT           "内网倍数",-1,20,202,52,12
+    EDITTEXT        IDC_LAN,75,199,40,16,ES_NUMBER
+    LTEXT           "0 豁免，1 同公网，2 至 100 放宽所有账号。",-1,124,202,204,12
+    LTEXT           "可信 IP",-1,20,228,52,12
+    EDITTEXT        IDC_TRUSTED,75,225,249,16,ES_AUTOHSCROLL
+    LTEXT           "保存后按新规则回溯日志，可能立即封禁或解除封禁。",-1,12,262,324,12
+    DEFPUSHBUTTON   "保存并应用",IDOK,178,282,86,20
+    PUSHBUTTON      "取消",IDCANCEL,271,282,65,20
 END
-#endif    // APSTUDIO_INVOKED
 
 #endif    // 中文(中华人民共和国) resources
 /////////////////////////////////////////////////////////////////////////////

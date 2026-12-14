@@ -100,6 +100,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <MinimumRequiredVersion>10.00</MinimumRequiredVersion>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <AdditionalLibraryDirectories></AdditionalLibraryDirectories>
       <AdditionalDependencies>gdiplus.lib;Shlwapi.lib;Ws2_32.lib;Shell32.lib;ComCtl32.Lib;IPHlpApi.Lib;RpcRT4.Lib;wldap32.lib;PsApi.lib;WinMM.Lib;WtsApi32.lib;Version.lib;Snmpapi.lib;Mpr.lib;Dnsapi.lib;Wininet.lib;Winhttp.lib;oleacc.lib;%(AdditionalDependencies)</AdditionalDependencies>
@@ -120,6 +121,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <MinimumRequiredVersion>10.00</MinimumRequiredVersion>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
       <ProgramDatabaseFile>$(TargetDir)$(TargetName).pdb</ProgramDatabaseFile>
@@ -145,6 +147,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <MinimumRequiredVersion>10.00</MinimumRequiredVersion>
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
@@ -170,6 +173,7 @@
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
+      <MinimumRequiredVersion>10.00</MinimumRequiredVersion>
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
@@ -192,6 +196,8 @@
     <ResourceCompile Include="WinFailToHell.rc" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="NetworkAddress.h" />
+    <ClInclude Include="Protection.h" />
     <ClInclude Include="WinFailToHell_ServiceMain.h" />
     <ClInclude Include="WinFailToHell_ServiceTools.h" />
     <ClInclude Include="WinFailToHell_ServiceWork.h" />

@@ -34,6 +34,8 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="NetworkAddress.h" />
+    <ClInclude Include="Protection.h" />
     <ClInclude Include="WinFailToHell_ServiceTools.h">
       <Filter>头文件</Filter>
     </ClInclude>

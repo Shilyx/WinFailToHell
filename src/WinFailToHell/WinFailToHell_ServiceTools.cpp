@@ -51,6 +51,14 @@ public:
         }
     }
 
+    CServiceHandle& operator=(SC_HANDLE handle) {
+        if (m_hObject != NULL && m_hObject != handle) {
+            CloseServiceHandle(m_hObject);
+        }
+        m_hObject = handle;
+        return *this;
+    }
+
     operator SC_HANDLE () const {
         return m_hObject;
     }
@@ -161,7 +169,7 @@ BOOL ToolInstallLocalServerService(HWND hWindow) {
                 _SERVER_SERVICE_NAME,
                 _SERVER_SERVICE_DISPLAY_NAME,
                 SERVICE_ALL_ACCESS,
-                SERVICE_WIN32_OWN_PROCESS | SERVICE_INTERACTIVE_PROCESS,
+                SERVICE_WIN32_OWN_PROCESS,
                 SERVICE_AUTO_START,
                 SERVICE_ERROR_NORMAL,
                 szImagePath,
@@ -172,9 +180,9 @@ BOOL ToolInstallLocalServerService(HWND hWindow) {
                 NULL
                 );
         } else {
-            ChangeServiceConfigW(
+            if (!ChangeServiceConfigW(
                 hService,
-                SERVICE_WIN32_OWN_PROCESS | SERVICE_INTERACTIVE_PROCESS,
+                SERVICE_WIN32_OWN_PROCESS,
                 SERVICE_AUTO_START,
                 SERVICE_ERROR_NORMAL,
                 szImagePath,
@@ -184,11 +192,15 @@ BOOL ToolInstallLocalServerService(HWND hWindow) {
                 NULL,
                 NULL,
                 _SERVER_SERVICE_DISPLAY_NAME
-                );
+                )) {
+                ToolMessageBoxFormat(hWindow, NULL, MB_ICONERROR, L"更新服务配置失败\r\n\r\n%s", GetLastErrorDesc());
+                return FALSE;
+            }
         }
 
         if (hService != NULL) {
-            SERVICE_DESCRIPTION sdArgument = {_SERVER_SERVICE_DESCRIPTION};
+            wchar_t description[] = _SERVER_SERVICE_DESCRIPTION;
+            SERVICE_DESCRIPTION sdArgument = {description};
 
             ChangeServiceConfig2W(hService, SERVICE_CONFIG_DESCRIPTION, &sdArgument);
 
@@ -232,7 +244,7 @@ BOOL ToolStartLocalServerService(HWND hWindow) {
         CServiceHandle hService = OpenServiceW(hScm, _SERVER_SERVICE_NAME, SERVICE_ALL_ACCESS);
 
         if (hService != NULL) {
-            if (StartService(hService, 0, NULL)) {
+            if (StartService(hService, 0, NULL) || GetLastError() == ERROR_SERVICE_ALREADY_RUNNING) {
                 return TRUE;
             } else {
                 ToolMessageBoxFormat(hWindow, NULL, MB_ICONERROR, L"启动服务失败\r\n\r\n%s", GetLastErrorDesc());
@@ -313,23 +325,11 @@ static BOOL Elevat(LPCWSTR lpArgument) {
 
     GetModuleFileNameW(GetModuleHandle(NULL), szSelfPath, RTL_NUMBER_OF(szSelfPath));
 
-    return (int)ShellExecute(NULL, L"RUNAS", szSelfPath, lpArgument, NULL, SW_SHOW) > 32;
+    return (INT_PTR)ShellExecute(NULL, L"RUNAS", szSelfPath, lpArgument, NULL, SW_SHOW) > 32;
 }
 
 BOOL ToolNeedToElevat() {
-    OSVERSIONINFO osi = {sizeof(osi)};
-
-    GetVersionEx(&osi);
-
-    if (osi.dwMajorVersion < 6) {
-        return FALSE;
-    }
-
-    if (IsAdminMode()) {
-        return FALSE;
-    }
-
-    return TRUE;
+    return !IsAdminMode();
 }
 
 BOOL ToolForkForElevat(LPCWSTR lpArgument) {
