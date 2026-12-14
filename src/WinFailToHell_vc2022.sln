@@ -1,0 +1,26 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{4E425039-E025-4DA8-9289-41F2400007D5}") = "WinFailToHell", "WinFailToHell\WinFailToHell.vcxproj", "{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Debug|x64 = Debug|x64
+		Release|Win32 = Release|Win32
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}.Debug|Win32.ActiveCfg = Debug|Win32
+		{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}.Debug|Win32.Build.0 = Debug|Win32
+		{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}.Debug|x64.ActiveCfg = Debug|x64
+		{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}.Debug|x64.Build.0 = Debug|x64
+		{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}.Release|Win32.ActiveCfg = Release|Win32
+		{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}.Release|Win32.Build.0 = Release|Win32
+		{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}.Release|x64.ActiveCfg = Release|x64
+		{B5AEB982-4CD7-4631-97DD-0FB333E27B8E}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
